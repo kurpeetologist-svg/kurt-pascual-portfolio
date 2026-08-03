@@ -1,42 +1,17 @@
-# Kurt Pascual — Portfolio v1
+# Kurt Pascual Portfolio — Browser-ready V5
 
-A static, responsive portfolio built with HTML, CSS, and JavaScript. No build step is required.
+This version is prepared for GitHub Pages and keeps every individual file below GitHub's browser-upload limit.
 
-## Included
+## Publish / update
+1. Unzip the package.
+2. Open the extracted folder.
+3. On GitHub, choose **Add file → Upload files**.
+4. Drag everything inside the folder into the upload window.
+5. Commit directly to `main`.
 
-- Home page with three featured projects
-- Full NXT-USA Campaign OS case study
-- WealthOS product-building case study with embedded prototype
-- Beyond the Dashboard decision-intelligence case study
-- Interactive playbook tabs, image lightbox, responsive navigation, and scroll reveals
-- Local copies of the NXT-USA analytics report and WealthOS concept prototype
-- Uploaded NXT-USA campaign graphics and videos
+The case-study pages are at the repository root (`nxt-usa.html`, `wealthos.html`, and `beyond-dashboard.html`) to reduce path issues.
 
-## Preview locally
-
-From this folder, run:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Publish on GitHub Pages
-
-1. Create a new GitHub repository.
-2. Upload the contents of this folder to the repository root.
-3. In **Settings → Pages**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder.
-5. Save and wait for GitHub Pages to publish the site.
-
-All site links use relative paths, so the portfolio works as either a user site or a project site.
-
-## Main files
-
-- `index.html` — homepage
-- `projects/nxt-usa.html` — flagship NXT-USA case study
-- `projects/wealthos.html` — WealthOS case study
-- `projects/beyond-dashboard.html` — Beyond the Dashboard case study
-- `styles.css` — global design system and responsive styling
-- `script.js` — navigation, tabs, lightbox, and reveal interactions
+## Key live experiences
+- `nxt-analytics.html` — self-contained NXT-USA executive campaign dashboard
+- `wealthos-morning-edition.html` — WealthOS Morning Edition product presentation
+- Beyond the Dashboard is embedded from its original GitHub Pages URL
