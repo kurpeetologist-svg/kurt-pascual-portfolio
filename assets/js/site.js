@@ -1,12 +1,13 @@
 /* Kurt Pascual portfolio v6
    - Orbit: projects circle the headline on a spiral path (homepage hero)
    - Depth carousel: centre card sharp, side cards shrink and blur
-   - Stage: every project / résumé / contact click opens a depth carousel prompt */
+   - Stage: every project / resume / contact click opens a depth carousel prompt */
 (() => {
   'use strict';
-  const RESUME_URL = 'assets/docs/kurt-pascual-resume.pdf'; // swap in the new combined résumé here
+  const RESUME_URL = 'assets/docs/kurt-pascual-resume.pdf'; // swap in the new combined resume here
   const EMAIL = 'kurpeetologist@gmail.com';
   const LINKEDIN = 'https://www.linkedin.com/in/kurt-pascual';
+  const BOOKING = 'https://calendar.app.google/nYdseRYQQqyMZGnj6';
 
   const projects = window.PROJECTS || [];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,7 +63,7 @@
         });
         this.trackEl.append(c); return c;
       });
-      if (opts.ui !== false) this.buildUI(opts.uiHost || root.parentElement);
+      if (opts.ui !== false && items.length > 1) this.buildUI(opts.uiHost || root.parentElement);
       this.bindSwipe();
       this.root.tabIndex = 0;
       this.root.addEventListener('keydown', (e) => this.key(e));
@@ -132,7 +133,7 @@
   /* ---------- Card renderers ---------- */
   const projectUrl = (p) => `project.html?p=${p.slug}`;
   const projectCard = (p, idx, ctl) => h('article', { class: 'pc', style: `--pc:${p.color}` },
-    h('div', { class: 'media' }, h('img', { src: p.cover, alt: '', loading: idx < 3 ? 'eager' : 'lazy', decoding: 'async' })),
+    h('div', { class: 'media', style: p.coverBg ? `background:${p.coverBg}` : null }, h('img', { src: p.cover, alt: '', loading: idx < 3 ? 'eager' : 'lazy', decoding: 'async', style: p.coverFit ? `object-fit:${p.coverFit}` : null })),
     h('div', { class: 'body' },
       h('div', { class: 'kick', text: `${String(idx + 1).padStart(2, '0')} · ${p.kicker}` }),
       h('h3', { text: p.title }),
@@ -149,7 +150,8 @@
       : h('img', { src: g.src, alt: g.caption || '', loading: idx < 3 ? 'eager' : 'lazy', decoding: 'async' });
     if (media.tagName === 'VIDEO') media.muted = true;
     return h('figure', { class: `mc ${tall || g.type === 'video' ? 'tall contain' : 'contain'}`, style: tall || g.type === 'video' ? '--cw:min(420px,74vw)' : '--cw:min(860px,84vw)' },
-      h('div', { class: 'media' }, media, g.caption ? h('figcaption', { class: 'cap', text: g.caption }) : null));
+      h('div', { class: 'media' }, media, g.caption && !g.note ? h('figcaption', { class: 'cap', text: g.caption }) : null),
+      g.note ? h('figcaption', { class: 'body' }, h('div', { class: 'kick', text: g.caption }), h('p', { class: 'note', text: g.note })) : null);
   };
 
   const promptCard = (c) => h('article', { class: 'pcard', style: '--cw:min(380px,76vw)' },
@@ -200,19 +202,21 @@
   window.openGallery = openGallery;
 
   const resumeCards = [
-    { icon: '↓', kick: 'Résumé · PDF', title: 'Download my résumé', text: 'One page. Growth, product marketing and marketing ops across B2B, DTC and education.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' },
-    { icon: '◎', kick: 'Résumé · Online', title: 'Read it here', text: 'Experience, skills and credentials, right on this page.', cta: 'Jump to experience', href: 'index.html#experience' },
-    { icon: 'in', kick: 'LinkedIn', title: 'See the full story', text: 'Recommendations, posts and the long version of my background.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true }
+    { icon: '↓', kick: 'Resume · PDF', title: 'Download my resume', text: 'One page. Growth, product marketing and marketing ops across B2B, DTC and education.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' },
+    { icon: '◎', kick: 'Resume · Online', title: 'Read it here', text: 'Experience, skills and credentials, right on this page.', cta: 'Jump to experience', href: 'index.html#experience' },
+    { icon: 'in', kick: 'LinkedIn', title: 'Let’s connect', text: 'Recommendations, posts and the long version of my background.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true }
   ];
   const contactCards = [
+    { icon: '◷', kick: 'Calendar', title: 'Book 30 minutes', text: 'Pick a time that works for you. A quick call is the fastest way to see if we fit.', cta: 'Book 30 minutes', href: BOOKING, ext: true },
     { icon: '@', kick: 'Email', title: 'Start a conversation', text: 'The fastest way to reach me. I reply within a day.', cta: 'Email Kurt', href: `mailto:${EMAIL}?subject=Hello%20Kurt` },
-    { icon: 'in', kick: 'LinkedIn', title: 'Connect', text: 'Say hi, or send a role you think I’d be good for.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true },
-    { icon: '↓', kick: 'Résumé', title: 'Take my résumé', text: 'One-page PDF for your hiring team.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' }
+    { icon: 'in', kick: 'LinkedIn', title: 'Let’s connect', text: 'Say hi, or send a role you think I’d be good for.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true },
+    { icon: '↓', kick: 'Resume', title: 'Take my resume', text: 'One-page PDF for your hiring team.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' }
   ];
-  $$('[data-open="resume"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openStage('Résumé', resumeCards, promptCard, 0); }));
+  $$('[data-open="resume"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openStage('Resume', resumeCards, promptCard, 0); }));
   $$('[data-open="contact"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openStage('Get in touch', contactCards, promptCard, 0); }));
   $$('[data-open="work"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openProjects(+b.dataset.index || 0); }));
   $$('[data-resume]').forEach((a) => (a.href = RESUME_URL));
+  $$('[data-book]').forEach((a) => { a.href = BOOKING; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('book_call', {})); });
 
   /* ---------- Orbit hero ---------- */
   const orbit = $('#orbit');
@@ -222,8 +226,13 @@
     // a few projects appear twice (different artwork) so the spiral feels full
     const extra = [
       { p: 'beaubello', img: 'assets/work/beaubello/post-14.jpg' },
-      { p: 'endless-summer', img: 'assets/work/endless-summer/slide-04.jpg' },
-      { p: 'webinar-ads', img: 'assets/work/webinar-ads/ad-04.jpg' }
+      { p: 'nad-webinar', img: 'assets/work/webinar-ads/ad-02.jpg' },
+      { p: 'nxt-campaign-os', img: 'assets/images/nxt/ziegler-expert-insights.jpg' },
+      { p: 'beaubello', img: 'assets/work/beaubello/post-08.jpg' },
+      { p: 'nad-webinar', img: 'assets/work/covers/nxt-analytics.jpg' },
+      { p: 'wealthos', img: 'assets/images/wealthos/wealthos-brand-showcase.jpg' },
+      { p: 'nxt-campaign-os', img: 'assets/work/linkedin-report/slide-05.jpg' },
+      { p: 'signal-to-slack', img: 'assets/work/signal-to-slack/clay-scoring.jpg' }
     ];
     const entries = projects.map((p, i) => ({ p, i, img: p.cover }))
       .concat(extra.map((e) => { const i = projects.findIndex((x) => x.slug === e.p); return { p: projects[i], i, img: e.img }; }));
@@ -233,7 +242,7 @@
     const N = order.length;
     const cards = order.map((e, k) => {
       const c = h('figure', { class: 'ocard', tabindex: '0', role: 'button', 'aria-label': `Open ${e.p.title}` },
-        h('img', { src: e.img, alt: '', loading: k < 6 ? 'eager' : 'lazy', decoding: 'async' }),
+        h('img', { src: e.img, alt: '', loading: k < 6 ? 'eager' : 'lazy', decoding: 'async', style: e.img === e.p.cover && e.p.coverFit ? `object-fit:${e.p.coverFit};background:${e.p.coverBg}` : null }),
         h('figcaption', {}, e.p.kicker, h('b', { text: e.p.title })));
       const open = () => { track('orbit_click', { project: e.p.slug }); openProjects(e.i); };
       c.addEventListener('click', () => { if (!dragged) open(); });
@@ -305,6 +314,39 @@
       h('span', { class: 'y', text: p.year }),
       h('span', { class: 'go', 'aria-hidden': 'true' }, '→'))));
 
+  /* ---------- Deep case-study sections (optional fields in projects.js) ---------- */
+  const sec = (eyebrow, title, ...kids) => h('div', { class: 'deep rv in' }, h('p', { class: 'eyebrow', text: eyebrow }), title ? h('h3', { class: 'deep-title', text: title }) : null, ...kids);
+  function deep(p) {
+    const out = [];
+    if (p.funnel) {
+      const max = p.funnel.steps[0][1];
+      out.push(sec('Funnel', p.funnel.title,
+        h('div', { class: 'funnel' }, p.funnel.steps.map(([l, v], i) => {
+          const w = Math.max(3, Math.sqrt(v / max) * 100);
+          return h('div', { class: 'frow' }, h('span', { class: 'fl', text: l }), h('div', { class: 'fbar' }, h('i', { style: `width:${w}%` })), h('b', { text: v.toLocaleString('en-US') }));
+        })),
+        h('div', { class: 'callouts' }, p.funnel.callouts.map(([v, l]) => h('div', {}, h('strong', { text: v }), h('span', { text: l })))),
+        p.funnel.note ? h('p', { class: 'deep-note', text: p.funnel.note }) : null));
+    }
+    if (p.spend) out.push(sec('Spend', p.spend.title,
+      h('div', { class: 'tscroll' }, h('table', { class: 'spend' },
+        h('thead', {}, h('tr', {}, p.spend.cols.map((c) => h('th', { text: c })))),
+        h('tbody', {}, p.spend.rows.map((r) => h('tr', {}, r.map((c, i) => h('td', { text: c, 'data-l': p.spend.cols[i] }))))))),
+      p.spend.note ? h('p', { class: 'deep-note', text: p.spend.note }) : null));
+    if (p.timeline) out.push(sec('Timeline', 'How it unfolded',
+      h('ol', { class: 'tl' }, p.timeline.map(([d, t, x]) => h('li', {}, h('span', { class: 'd', text: d }), h('div', {}, h('b', { text: t }), h('p', { text: x })))))));
+    if (p.system) out.push(sec('System design', p.system.title,
+      h('ol', { class: 'sys' }, p.system.steps.map(([t, x], i) => h('li', {}, h('span', { class: 'n', text: String(i + 1).padStart(2, '0') }), h('div', {}, h('b', { text: t }), h('p', { text: x })))))));
+    if (p.guardrails) out.push(sec('Guardrails', 'What it will never do on its own',
+      h('div', { class: 'chips big' }, p.guardrails.map((g) => h('span', { class: 'chip', text: g })))));
+    if (p.measures) out.push(sec('Measurement', 'How success is measured',
+      h('div', { class: 'chips big' }, p.measures.map((g) => h('span', { class: 'chip', text: g }))),
+      p.measuresNote ? h('p', { class: 'deep-note', text: p.measuresNote }) : null));
+    if (p.lessons) out.push(sec(p.lessonsTitle || 'What I learned', null,
+      h('div', { class: 'lessons' }, p.lessons.map(([t, x]) => h('div', {}, h('b', { text: t }), h('p', { text: x }))))));
+    return out;
+  }
+
   /* ---------- Project page ---------- */
   const pRoot = $('#project');
   if (pRoot) {
@@ -320,6 +362,7 @@
         h('a', { class: 'eyebrow', href: 'index.html#work' }, `← All work  ·  ${String(idx + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`),
         h('h1', { text: p.title }),
         h('p', { class: 'lede', text: p.summary }),
+        p.status ? h('span', { class: 'status', text: p.status }) : null,
         h('dl', { class: 'p-meta' },
           h('div', {}, h('dt', { text: 'Client' }), h('dd', { text: p.client })),
           h('div', {}, h('dt', { text: 'Role' }), h('dd', { text: p.role })),
@@ -327,13 +370,14 @@
           h('div', {}, h('dt', { text: 'Tools' }), h('dd', { text: p.tools.join(', ') }))),
         h('div', { class: 'p-metrics' }, p.metrics.map(([v, l]) => h('div', {}, h('strong', { text: v }), h('span', { text: l })))))),
       h('section', { class: 'block', style: 'padding-top:40px' }, h('div', { class: 'wrap' },
-        h('div', { class: 'head' }, h('div', {}, h('p', { class: 'eyebrow', text: 'The work' }), h('h2', { text: `${p.gallery.length} piece${p.gallery.length > 1 ? 's' : ''}, center stage.` })), h('p', { text: 'Use the arrows, swipe, or click a side card. Click the center card to view it full screen.' })),
+        h('div', { class: 'head' }, h('div', {}, h('p', { class: 'eyebrow', text: 'The work' }), h('h2', { text: p.gallery.length > 1 ? `${p.gallery.length} highlights, center stage.` : 'At a glance.' })), h('p', { text: p.gallery.length > 1 ? 'Use the arrows, swipe, or click a side card. Click the center card to view it full screen.' : 'Click to view it full screen.' })),
         h('div', { id: 'p-depth' }))),
       h('section', { class: 'block', style: 'padding-top:0' }, h('div', { class: 'wrap' },
         h('div', { class: 'p-story' },
           h('div', {}, h('h3', { text: 'The challenge' }), h('p', { text: p.challenge })),
           h('div', {}, h('h3', { text: 'What I did' }), h('ul', {}, p.approach.map((a) => h('li', { text: a })))),
           h('div', {}, h('h3', { text: 'What happened' }), h('ul', {}, p.results.map((a) => h('li', { text: a }))))),
+        ...deep(p),
         p.links.length ? h('div', { class: 'p-links' }, p.links.map(([l, u]) => h('a', { class: 'btn ghost', href: u, target: ext(u) || /\.pdf$/.test(u) ? '_blank' : null, rel: 'noopener' }, l, ' ', h('span', { class: 'arr' }, '↗')))) : null)),
       h('div', { class: 'wrap' }, h('a', { class: 'p-next', href: projectUrl(next) },
         h('div', {}, h('p', { class: 'eyebrow', text: 'Next project' }), h('h3', { text: next.title })),

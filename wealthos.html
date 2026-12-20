@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="WealthOS — a personal finance product case study by Kurt Pascual." name="description"/>
 <title>WealthOS | Kurt Pascual</title>
-<link href="./styles.css" rel="stylesheet"/>
+<link href="./styles.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/legacy.css">
 <link href="./favicon.svg" rel="icon" type="image/svg+xml"/><link href="./site.webmanifest" rel="manifest"/><meta content="#07101f" name="theme-color"/><meta content="website" property="og:type"/><meta content="Kurt Pascual Portfolio" property="og:site_name"/>
 
 <!-- Google tag (gtag.js) -->
@@ -22,12 +22,18 @@
 </head>
 <body class="portfolio-v4 case-page case-wealth">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-<div class="nav-shell">
-<a class="brand-mark" href="./index.html"><span class="brand-orb">KP</span><span class="brand-copy">Kurt Pascual<small>Portfolio</small></span></a>
-<button aria-controls="primary-nav" aria-expanded="false" class="menu-button" type="button">Menu</button>
-<nav class="nav-links" id="primary-nav"><a href="./index.html#work">Work</a><a href="#problem">Problem</a><a href="#prototype">Prototype</a><a href="#build">Build</a><a class="nav-resume" href="./assets/docs/kurt-pascual-resume.pdf" target="_blank">Résumé ↗</a></nav>
-</div>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Kurt Pascual, home"><i>KP</i><span>Kurt Pascual</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <button type="button" data-open="contact">Contact</button>
+      <button type="button" class="pill" data-open="resume">Resume ↓</button>
+    </nav>
+  </div>
 </header>
 <main id="main">
 <section class="wealth-case-hero">
@@ -74,7 +80,7 @@
 <section class="section" id="system">
 <div class="page-shell">
 <div class="section-head reveal"><div><p class="eyebrow">Brand and UI system</p><h2 class="section-title">The interface language supports the product promise.</h2></div><p>Evergreen signals healthy momentum. Paper, ink, and restrained semantic colors create a calm, trustworthy environment. Editorial typography gives financial insight more humanity than a conventional analytics interface.</p></div>
-<figure class="brand-system-image reveal"><img alt="WealthOS identity system and Morning Edition product mockups" src="assets/images/wealthos/wealthos-brand-showcase.png"/></figure>
+<figure class="brand-system-image reveal"><img alt="WealthOS identity system and Morning Edition product mockups" src="assets/images/wealthos/wealthos-brand-showcase.jpg"/></figure>
 <div class="signal-language-grid reveal">
 <article><span class="signal-chip growth-chip">Growth</span><h3>Positive momentum</h3><p>Meaningful improvement such as a new income high or faster progress.</p></article>
 <article><span class="signal-chip attention-chip">Attention</span><h3>Time-sensitive awareness</h3><p>Something requires awareness, but the tone distinguishes preparation from emergency.</p></article>
@@ -104,5 +110,9 @@
 </main>
 <footer class="site-footer section-dark"><div class="page-shell footer-row"><span>© <span data-year=""></span> Kurt Pascual</span><a href="./index.html">Return home</a></div></footer>
 <script src="./script.js"></script>
+<section class="contact" style="padding-top:60px"><div class="wrap">
+<a class="p-next" href="project.html?p=gtm-agent"><div><p class="eyebrow">Next project</p><h3>GTM Automation Agent</h3></div><span class="btn solid">Next <span class="arr">→</span></span></a>
+<div class="foot"><span>© <span data-year></span> Kurt Pascual</span><a href="index.html">Back to home</a></div></div></section>
+<script src="assets/js/projects.js"></script><script src="assets/js/site.js"></script>
 </body>
 </html>
