@@ -14,8 +14,9 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/zoom.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0C0ZDPNWC2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0C0ZDPNWC2');</script>
@@ -40,7 +41,8 @@
 
 <main id="main">
   <!-- HERO: projects orbit the headline on a spiral -->
-  <section class="hero" aria-label="Introduction">
+  <div class="orb" id="top">
+  <section class="hero" aria-label="Introduction and case studies">
     <div class="orbit" id="orbit" aria-label="Projects orbiting the headline. Click any card to open it."></div>
     <div class="hero-copy">
       <div>
@@ -48,36 +50,23 @@
         <h1>Growth marketer who builds <span class="serif">AI GTM systems.</span></h1>
         <p class="hero-sub">I run the campaign, then build the systems behind it: AI lead scoring, CRM automation and human-in-the-loop agents, in Clay, HubSpot, Zapier and Claude.</p>
         <div class="hero-cta">
-          <button class="btn solid" type="button" data-open="work">Explore the work <span class="arr">→</span></button>
+          <a class="btn solid" href="#work">Explore the work <span class="arr">↓</span></a>
           <button class="btn ghost" type="button" data-open="resume">Get my resume</button>
         </div>
       </div>
     </div>
-    <div class="hero-foot"><div class="wrap"><span><i class="dot"></i>Open to growth &amp; GTM roles</span><span class="hide-sm">Drag to spin · click a card</span></div></div>
+    <nav class="deck-nav" aria-label="Jump to a case study">
+      <p class="xv-mono">Case studies · <span id="deck-pos">01</span> / <span id="deck-total"></span></p>
+      <ol id="deck-index"></ol>
+      <a class="xv-mono deck-skip" href="#experience">Skip to about ↓</a>
+    </nav>
+    <div class="deck-stack" id="deck-stack"></div>
+    <div class="hero-foot"><div class="wrap"><span><i class="dot"></i>Open to growth &amp; GTM roles</span><span class="hide-sm" id="orb-hint">Scroll to open the work · drag to spin</span></div></div>
   </section>
+  <span class="orb-anchor" id="work" aria-hidden="true"></span>
+  </div>
 
-  <!-- Proof -->
-  <section class="stats" aria-label="Results">
-    <div class="wrap">
-      <div class="stat rv"><strong>50</strong><span>registrations from 11 countries on $526, for a company’s first-ever webinar</span></div>
-      <div class="stat rv"><strong>+205%</strong><span>LinkedIn followers in 30 days with a short-form expert series</span></div>
-      <div class="stat rv"><strong>2 hrs</strong><span>daily lead sourcing, down from most of a workday, via HubSpot and GPT automation</span></div>
-      <div class="stat rv"><strong>+20%</strong><span>conversion for a DTC apparel launch, with +25% traffic</span></div>
-    </div>
-  </section>
   <div class="logos"><div class="wrap"><span>Work for</span><b>NXT-USA</b><b>BeauBello</b><b>BD Water</b><b>Point Avenue</b><b>WealthOS</b><span>· supplier to Tylenol, Schiff &amp; GNC</span></div></div>
-
-  <!-- Work -->
-  <section class="block" id="work">
-    <div class="wrap">
-      <div class="head rv">
-        <div><p class="eyebrow">Selected work</p><h2>The campaign is visible. <span class="serif">The engine is the work.</span></h2></div>
-        <p>Every project shows the creative, the system behind it, and what changed. Browse with the arrows or swipe, then open a case study.</p>
-      </div>
-      <div id="work-depth" class="rv"></div>
-      <div class="index rv" id="work-index"></div>
-    </div>
-  </section>
 
   <!-- About + experience -->
   <section class="block about" id="experience">
@@ -144,5 +133,6 @@
 
 <script src="assets/js/projects.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/zoom.js"></script>
 </body>
 </html>

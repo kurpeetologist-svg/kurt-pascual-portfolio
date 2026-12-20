@@ -289,13 +289,17 @@
         box = { l: c.left - o.left - W / 2, r: c.right - o.left - W / 2, t: c.top - o.top - H / 2, b: c.bottom - o.top - H / 2 };
       }
     };
+    window.KPOrbit = { order, cards, N, frontAngle: (k) => Math.PI / 2 - (k / N) * Math.PI * 2 };
     size(); addEventListener('resize', size); addEventListener('load', size);
     if (document.fonts) document.fonts.ready.then(size);
     const place = () => {
       const ch = cw * 11 / 16;
+      const ctl = window.KPOrbitCtl || {};
+      const T = ctl.angle ? ctl.angle(t) : t;            // the case-study scroll can steer the orbit
+      const show = ctl.copy == null ? 1 : ctl.copy, dim = ctl.dim || 0;
       for (let k = 0; k < N; k++) {
         const f = k / (N - 1);
-        const a = t + (k / N) * Math.PI * 2;
+        const a = T + (k / N) * Math.PI * 2;
         const { X, Y, z, s } = pos(a, f);
         const depth = (z / (R * .75 * 1.1) + 1) / 2;   // 0 back → 1 front
         let ov = 0;                                      // share of the card behind the text block
@@ -303,13 +307,13 @@
           const hw = cw / 2 * s, hh = ch / 2 * s;
           const ix = Math.max(0, Math.min(X + hw, box.r) - Math.max(X - hw, box.l));
           const iy = Math.max(0, Math.min(Y + hh, box.b) - Math.max(Y - hh, box.t));
-          ov = (ix * iy) / (4 * hw * hh);
+          ov = (ix * iy) / (4 * hw * hh) * show;
         }
-        const blur = ov * 3;                             // only cards behind the text soften
+        const blur = Math.max(ov * 3, dim * 7);          // soften behind the text, and behind an open case
         const c = cards[k].style;
         c.transform = `translate3d(${X}px,${Y}px,0) scale(${s}) rotate(${Math.cos(a) * -4}deg)`;
         c.filter = blur > .2 ? `blur(${blur.toFixed(1)}px) brightness(${(1 - ov * .25).toFixed(2)})` : 'none';
-        c.opacity = ((.8 + depth * .2) * (1 - ov * .45)).toFixed(2);
+        c.opacity = k === ctl.hide ? '0' : ((.8 + depth * .2) * (1 - ov * .45) * (1 - .8 * dim)).toFixed(2);
         c.zIndex = 1000 + Math.round(z);
       }
     };
@@ -324,13 +328,12 @@
     if (reduce) { t = .3; place(); }
     else {
       requestAnimationFrame(loop);
-      new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) { last = performance.now(); requestAnimationFrame(loop); } }).observe(orbit);
+      if (false) new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) { last = performance.now(); requestAnimationFrame(loop); } }).observe(orbit);
       // drag to spin
       let px = null, startX = 0;
-      orbit.parentElement.addEventListener('pointerdown', (e) => { if (e.target.closest('a,button')) return; px = e.clientX; startX = e.clientX; dragged = false; });
+      orbit.parentElement.addEventListener('pointerdown', (e) => { if (e.target.closest('a,button,.d-card,.deck-nav') || (window.KPOrbitCtl && window.KPOrbitCtl.locked)) return; px = e.clientX; startX = e.clientX; dragged = false; });
       addEventListener('pointermove', (e) => { if (px == null) return; const dx = e.clientX - px; px = e.clientX; vel += dx * .004; if (Math.abs(e.clientX - startX) > 6) dragged = true; });
       addEventListener('pointerup', () => { px = null; setTimeout(() => (dragged = false), 0); });
-      addEventListener('wheel', (e) => { if (scrollY < innerHeight) vel += e.deltaY * .0006; }, { passive: true });
     }
   }
 
@@ -418,4 +421,5 @@
         h('span', { class: 'btn solid' }, 'Next ', h('span', { class: 'arr' }, '→')))));
     new Depth($('#p-depth'), p.gallery, mediaCard, { onCenter: (g, i) => openGallery(p, i) });
   }
+  window.KP = { h, deep };
 })();
