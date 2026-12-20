@@ -252,31 +252,65 @@
       ring.append(c); return c;
     });
     let t = 0, vel = 0, hover = false, dragged = false, running = true, last = performance.now();
-    let W, H, R, cw; const small = () => W < 720;
+    let W, H, R, cw, A, box = null; const small = () => W < 720;
+    const D = 2400;
+    // screen position of a card (relative to the hero center) for angle a and arm position f
+    const pos = (a, f) => {
+      const r = R * (.8 + .3 * f);                      // spiral: radius grows along the arm
+      const x = Math.cos(a) * r, z = Math.sin(a) * r * .75;
+      const y = Math.sin(a) * H * A + (f - .5) * H * .12; // tilt + helix rise
+      const s = D / (D - z);
+      return { X: x * s, Y: y * s, z, s };
+    };
     const size = () => {
       W = orbit.clientWidth; H = orbit.clientHeight;
-      const small = W < 720;
-      cw = Math.round(Math.max(small ? 130 : 150, Math.min(small ? 150 : 250, Math.min(W * .16, H * .27))));
-      R = small ? W * .58 : Math.min(W * .41, 680);
+      cw = Math.round(Math.max(small() ? 104 : 130, Math.min(small() ? 132 : 200, Math.min(W * .13, H * .2))));
       orbit.style.setProperty('--w', `${cw}px`);
+      const ch = cw * 11 / 16;
+      R = small() ? W * .5 : Math.min(W * .4, 640); A = small() ? .3 : .34;
+      // shrink the spiral until every card stays fully on screen (clear of the header and footer line)
+      const maxX = W / 2 - 16, maxTop = H / 2 - 76, maxBot = H / 2 - 64;
+      for (let tries = 0; tries < 60; tries++) {
+        let wide = false, tall = false;
+        for (let i = 0; i < 48; i++) for (const f of [0, 1]) {
+          const p = pos((i / 48) * Math.PI * 2, f);
+          const hw = (cw / 2) * p.s * 1.04, hh = (ch / 2) * p.s * 1.1;
+          if (Math.abs(p.X) + hw > maxX) wide = true;
+          if (p.Y + hh > maxBot || -p.Y + hh > maxTop) tall = true;
+        }
+        if (!wide && !tall) break;
+        if (wide) R *= .97;
+        if (tall) A *= .97;
+      }
+      // the headline block: cards passing behind it fade so the text stays readable
+      const copy = document.querySelector('.hero-copy > div');
+      if (copy) {
+        const o = orbit.getBoundingClientRect(), c = copy.getBoundingClientRect();
+        box = { l: c.left - o.left - W / 2, r: c.right - o.left - W / 2, t: c.top - o.top - H / 2, b: c.bottom - o.top - H / 2 };
+      }
     };
-    size(); addEventListener('resize', size);
-    const D = 2400;
+    size(); addEventListener('resize', size); addEventListener('load', size);
+    if (document.fonts) document.fonts.ready.then(size);
     const place = () => {
+      const ch = cw * 11 / 16;
       for (let k = 0; k < N; k++) {
         const f = k / (N - 1);
         const a = t + (k / N) * Math.PI * 2;
-        const r = R * (.8 + .3 * f);                    // spiral: radius grows along the arm
-        const x = Math.cos(a) * r;
-        const z = Math.sin(a) * r * .75;
-        const y = Math.sin(a) * H * (small() ? .3 : .34) + (f - .5) * H * .12; // tilt + helix rise
-        const s = D / (D - z);
+        const { X, Y, z, s } = pos(a, f);
         const depth = (z / (R * .75 * 1.1) + 1) / 2;   // 0 back → 1 front
+        let ov = 0;                                      // share of the card behind the text block
+        if (box) {
+          const hw = cw / 2 * s, hh = ch / 2 * s;
+          const ix = Math.max(0, Math.min(X + hw, box.r) - Math.max(X - hw, box.l));
+          const iy = Math.max(0, Math.min(Y + hh, box.b) - Math.max(Y - hh, box.t));
+          ov = (ix * iy) / (4 * hw * hh);
+        }
+        const blur = Math.max(depth < .55 ? (.55 - depth) * 12 : 0, ov * 4);
         const c = cards[k].style;
-        c.transform = `translate3d(${x * s}px,${y * s}px,0) scale(${s}) rotate(${Math.cos(a) * -4}deg)`;
-        c.filter = depth < .55 ? `blur(${((.55 - depth) * 12).toFixed(1)}px) brightness(${(.55 + depth * .8).toFixed(2)})` : 'none';
-        c.opacity = (.35 + depth * .65).toFixed(2);
-        c.zIndex = z > 0 ? 1100 + Math.round(z) : 900 + Math.round(z / 2);
+        c.transform = `translate3d(${X}px,${Y}px,0) scale(${s}) rotate(${Math.cos(a) * -4}deg)`;
+        c.filter = blur > .2 ? `blur(${blur.toFixed(1)}px) brightness(${Math.min(1, .55 + depth * .8 - ov * .2).toFixed(2)})` : 'none';
+        c.opacity = ((.35 + depth * .65) * (1 - ov * .55)).toFixed(2);
+        c.zIndex = 1000 + Math.round(z);
       }
     };
     const loop = (now) => {

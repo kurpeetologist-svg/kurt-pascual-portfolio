@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   radial-gradient(40% 35% at 50% 50%,rgba(255,106,61,.18),transparent 70%),
   radial-gradient(30% 30% at 20% 80%,rgba(80,110,255,.12),transparent 70%),
   radial-gradient(30% 30% at 85% 20%,rgba(150,90,255,.10),transparent 70%);z-index:-2}
-.orbit{position:absolute;inset:0}
+.orbit{position:absolute;inset:0;z-index:1}
 .orbit-ring{position:absolute;left:50%;top:50%;width:0;height:0}
 .orbit-path{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5}
 .ocard{position:absolute;left:0;top:0;width:var(--w,210px);aspect-ratio:16/11;margin:calc(var(--w,210px) * -.344) 0 0 calc(var(--w,210px) * -.5);border-radius:18px;overflow:hidden;background:var(--ink-3);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);cursor:pointer;will-change:transform,filter,opacity;transition:box-shadow .3s}
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ocard figcaption b{display:block;font-size:14px;font-weight:600;margin-top:2px}
 .ocard:hover figcaption,.ocard:focus-visible figcaption{opacity:1;transform:none}
 .ocard:hover{box-shadow:0 30px 70px -20px rgba(0,0,0,.8),0 0 0 2px var(--accent)}
-.hero-copy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 24px}
+.hero-copy{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 24px}
 .hero-copy .eyebrow,.hero h1{position:relative;z-index:1000}
 .hero-sub,.hero-cta{position:relative;z-index:2000}
 .hero-copy > div{max-width:880px}
