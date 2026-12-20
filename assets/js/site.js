@@ -231,7 +231,8 @@
       { p: 'beaubello', img: 'assets/work/beaubello/post-08.jpg' },
       { p: 'nad-webinar', img: 'assets/work/covers/nxt-analytics.jpg' },
       { p: 'wealthos', img: 'assets/images/wealthos/wealthos-brand-showcase.jpg' },
-      { p: 'nxt-campaign-os', img: 'assets/work/linkedin-report/slide-05.jpg' }
+      { p: 'nxt-campaign-os', img: 'assets/work/linkedin-report/slide-05.jpg' },
+      { p: 'signal-to-slack', img: 'assets/work/signal-to-slack/clay-scoring.jpg' }
     ];
     const entries = projects.map((p, i) => ({ p, i, img: p.cover }))
       .concat(extra.map((e) => { const i = projects.findIndex((x) => x.slug === e.p); return { p: projects[i], i, img: e.img }; }));
@@ -341,7 +342,7 @@
     if (p.measures) out.push(sec('Measurement', 'How success is measured',
       h('div', { class: 'chips big' }, p.measures.map((g) => h('span', { class: 'chip', text: g }))),
       p.measuresNote ? h('p', { class: 'deep-note', text: p.measuresNote }) : null));
-    if (p.lessons) out.push(sec('What I learned', null,
+    if (p.lessons) out.push(sec(p.lessonsTitle || 'What I learned', null,
       h('div', { class: 'lessons' }, p.lessons.map(([t, x]) => h('div', {}, h('b', { text: t }), h('p', { text: x }))))));
     return out;
   }

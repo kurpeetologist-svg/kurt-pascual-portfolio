@@ -69,6 +69,66 @@ window.PROJECTS = [
     links: [['Open the live campaign dashboard', 'https://kurpeetologist-svg.github.io/nxt-analytics/']]
   },
   {
+    slug: 'signal-to-slack',
+    title: 'Signal-to-Slack',
+    kicker: 'GTM engineering · AI lead scoring · CRM automation',
+    client: 'Independent build · one weekend, free plans only',
+    year: '2026',
+    role: 'ICP and list building, enrichment, AI lead scoring, CRM architecture, workflow automation, RevOps',
+    status: 'Prototype · tested end to end with sample records, no outreach sent',
+    cover: 'assets/work/signal-to-slack/hubspot-pipeline.jpg',
+    coverFit: 'contain',
+    coverBg: '#ffffff',
+    color: '#ff7a59',
+    summary: 'A Clay, HubSpot, Zapier and Slack pipeline that sources, scores and tracks leads, with instant stage alerts. Built over one weekend to reach a hard-to-reach audience: US neuro and MSK radiologists. I cut AI scoring cost from almost 4 credits per row to 0.1.',
+    metrics: [['4 → 0.1', 'AI scoring credits per row'], ['7 of 50', 'test profiles met the outreach threshold'], ['10', 'custom HubSpot pipeline stages'], ['9 min', 'from broken alert to revised alert live']],
+    challenge: 'Turn a broad market into a ranked shortlist, then show the team pipeline movement without anyone checking the CRM.',
+    approach: [
+      'Narrowed about 15,000 US profiles to 1,500 by job title in Clay, then pulled a test batch of 50.',
+      'Scored the test batch of 50 profiles against a 10-point rubric. Seven met the outreach threshold of 6 or higher.',
+      'Set up a 10-stage HubSpot pipeline with custom properties for fit score, source channel, verification and outreach variant.',
+      'Connected HubSpot to Slack through Zapier, so a deal stage change posts to the team channel within seconds.',
+      'Drafted an A/B message test and a follow-up sequence, ready for the first live batch.'
+    ],
+    results: [
+      'A tested, end-to-end workflow from sourcing to Slack alert',
+      'A reusable Clay template that adapts to a new audience by changing the search, brief and rubric',
+      'The CRM test used five sample records, and no outreach was sent'
+    ],
+    funnel: {
+      title: 'From market to shortlist',
+      note: 'Only the test batch of 50 was scored. Market size is approximate.',
+      steps: [['US profiles in the market', 15000], ['Matched by job title', 1500], ['AI-scored test batch', 50], ['Met the 6+ threshold', 7]],
+      callouts: [['10%', 'of the market kept by the title filter'], ['14%', 'of the scored batch cleared the threshold'], ['0.1', 'credits per row to score, down from almost 4']]
+    },
+    system: {
+      title: 'Six steps, signal to Slack',
+      steps: [
+        ['ICP and list building', 'Job-title search in Clay narrows the market, then a small batch is pulled for testing.'],
+        ['Enrichment and AI scoring', 'Each profile is scored out of 10 against a custom rubric, using data already in the table.'],
+        ['Manual credential check', 'Scores set the review order. A person checks credentials and decides who qualifies.'],
+        ['CRM pipeline', '10 HubSpot stages from Sourced to Active, with fit score, source channel, verification and outreach variant on every record.'],
+        ['Instant Slack alerts', 'A Zapier instant trigger covers the whole pipeline and posts each stage change to the team channel.'],
+        ['Outreach testing', 'An A/B message test and follow-up sequence, drafted for the first live batch.']
+      ]
+    },
+    lessonsTitle: 'Problems I solved',
+    lessons: [
+      ['Enrichment cost', 'AI scoring used almost 4 credits per row. Reusing data already in the table and switching to a smaller model brought it to 0.1.'],
+      ['Failed trigger', 'A Zapier trigger kept erroring, so I replaced it with an instant trigger that covers the whole pipeline.'],
+      ['Inconsistent AI scores', 'One person scored 4, then 2. Scores now only set priority, and a manual credential check decides who qualifies.'],
+      ['Wrong success metric', 'I moved “won” from Applied to Active, so the pipeline tracks real outcomes.'],
+      ['An alert nobody could read', 'The first test posted “moved to 4422501109”, because HubSpot sends an ID for custom stages, not the name. Looking up the name needed a paid Zapier feature, so I rewrote the alert to name the record and pipeline and point the team to HubSpot. The revised alert was live nine minutes later.']
+    ],
+    tools: ['Clay', 'HubSpot', 'Zapier', 'Slack', 'AI lead scoring'],
+    gallery: [
+      { type: 'image', src: 'assets/work/signal-to-slack/hubspot-pipeline.jpg', caption: 'HubSpot pipeline', note: 'Custom stages from Sourced to Active. Each stage change triggers a Slack alert through Zapier. Sample data shown.' },
+      { type: 'image', src: 'assets/work/signal-to-slack/slack-alerts.jpg', caption: 'Slack pipeline alerts', note: 'Sent by Zapier when a HubSpot deal changes stage. The first test returned HubSpot’s internal stage ID, so I rewrote the alert to tell the team what to do next. Sample data shown.' },
+      { type: 'image', src: 'assets/work/signal-to-slack/clay-scoring.jpg', caption: 'AI lead scoring in Clay', note: 'Profiles scored out of 10 against a custom rubric, then ranked for manual review. Top 10 of 50 shown. Names covered and profile columns removed for privacy.' }
+    ],
+    links: [['What came next: the GTM Automation Agent', 'project.html?p=gtm-agent']]
+  },
+  {
     slug: 'gtm-agent',
     title: 'GTM Automation Agent',
     kicker: 'AI-native GTM · Signal-based outbound',
