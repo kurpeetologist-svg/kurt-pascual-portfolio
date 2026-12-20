@@ -1,10 +1,10 @@
 /* Kurt Pascual portfolio v6
    - Orbit: projects circle the headline on a spiral path (homepage hero)
    - Depth carousel: centre card sharp, side cards shrink and blur
-   - Stage: every project / résumé / contact click opens a depth carousel prompt */
+   - Stage: every project / resume / contact click opens a depth carousel prompt */
 (() => {
   'use strict';
-  const RESUME_URL = 'assets/docs/kurt-pascual-resume.pdf'; // swap in the new combined résumé here
+  const RESUME_URL = 'assets/docs/kurt-pascual-resume.pdf'; // swap in the new combined resume here
   const EMAIL = 'kurpeetologist@gmail.com';
   const LINKEDIN = 'https://www.linkedin.com/in/kurt-pascual';
 
@@ -200,16 +200,16 @@
   window.openGallery = openGallery;
 
   const resumeCards = [
-    { icon: '↓', kick: 'Résumé · PDF', title: 'Download my résumé', text: 'One page. Growth, product marketing and marketing ops across B2B, DTC and education.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' },
-    { icon: '◎', kick: 'Résumé · Online', title: 'Read it here', text: 'Experience, skills and credentials, right on this page.', cta: 'Jump to experience', href: 'index.html#experience' },
-    { icon: 'in', kick: 'LinkedIn', title: 'See the full story', text: 'Recommendations, posts and the long version of my background.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true }
+    { icon: '↓', kick: 'Resume · PDF', title: 'Download my resume', text: 'One page. Growth, product marketing and marketing ops across B2B, DTC and education.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' },
+    { icon: '◎', kick: 'Resume · Online', title: 'Read it here', text: 'Experience, skills and credentials, right on this page.', cta: 'Jump to experience', href: 'index.html#experience' },
+    { icon: 'in', kick: 'LinkedIn', title: 'Let’s connect', text: 'Recommendations, posts and the long version of my background.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true }
   ];
   const contactCards = [
     { icon: '@', kick: 'Email', title: 'Start a conversation', text: 'The fastest way to reach me. I reply within a day.', cta: 'Email Kurt', href: `mailto:${EMAIL}?subject=Hello%20Kurt` },
-    { icon: 'in', kick: 'LinkedIn', title: 'Connect', text: 'Say hi, or send a role you think I’d be good for.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true },
-    { icon: '↓', kick: 'Résumé', title: 'Take my résumé', text: 'One-page PDF for your hiring team.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' }
+    { icon: 'in', kick: 'LinkedIn', title: 'Let’s connect', text: 'Say hi, or send a role you think I’d be good for.', cta: 'Open LinkedIn', href: LINKEDIN, ext: true },
+    { icon: '↓', kick: 'Resume', title: 'Take my resume', text: 'One-page PDF for your hiring team.', cta: 'Download PDF', href: RESUME_URL, download: 'Kurt-Pascual-Resume.pdf' }
   ];
-  $$('[data-open="resume"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openStage('Résumé', resumeCards, promptCard, 0); }));
+  $$('[data-open="resume"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openStage('Resume', resumeCards, promptCard, 0); }));
   $$('[data-open="contact"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openStage('Get in touch', contactCards, promptCard, 0); }));
   $$('[data-open="work"]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openProjects(+b.dataset.index || 0); }));
   $$('[data-resume]').forEach((a) => (a.href = RESUME_URL));
