@@ -224,25 +224,13 @@
     const ring = h('div', { class: 'orbit-ring' });
     orbit.append(ring);
     // a few projects appear twice (different artwork) so the spiral feels full
-    const extra = [
-      { p: 'beaubello', img: 'assets/work/beaubello/post-14.jpg' },
-      { p: 'nad-webinar', img: 'assets/work/webinar-ads/ad-02.jpg' },
-      { p: 'nxt-campaign-os', img: 'assets/images/nxt/ziegler-expert-insights.jpg' },
-      { p: 'beaubello', img: 'assets/work/beaubello/post-08.jpg' },
-      { p: 'nad-webinar', img: 'assets/work/covers/nxt-analytics.jpg' },
-      { p: 'wealthos', img: 'assets/images/wealthos/wealthos-brand-showcase.jpg' },
-      { p: 'nxt-campaign-os', img: 'assets/work/linkedin-report/slide-05.jpg' },
-      { p: 'signal-to-slack', img: 'assets/work/signal-to-slack/clay-scoring.jpg' }
-    ];
-    const entries = projects.map((p, i) => ({ p, i, img: p.cover }))
-      .concat(extra.map((e) => { const i = projects.findIndex((x) => x.slug === e.p); return { p: projects[i], i, img: e.img }; }));
-    // interleave so duplicates are not neighbours
-    const order = []; const half = Math.ceil(entries.length / 2);
-    for (let k = 0; k < half; k++) { order.push(entries[k]); if (entries[k + half]) order.push(entries[k + half]); }
+    // one cover per project, in case order, evenly spaced around a clean ring
+    const order = projects.map((p, i) => ({ p, i, img: p.cover }));
     const N = order.length;
     const cards = order.map((e, k) => {
       const c = h('figure', { class: 'ocard', tabindex: '0', role: 'button', 'aria-label': `Open ${e.p.title}` },
         h('img', { src: e.img, alt: '', loading: k < 6 ? 'eager' : 'lazy', decoding: 'async', style: e.img === e.p.cover && e.p.coverFit ? `object-fit:${e.p.coverFit};background:${e.p.coverBg}` : null }),
+        h('span', { class: 'onum', text: String(e.i + 1).padStart(2, '0') }),
         h('figcaption', {}, e.p.kicker, h('b', { text: e.p.title })));
       const open = () => { track('orbit_click', { project: e.p.slug }); openProjects(e.i); };
       c.addEventListener('click', () => { if (!dragged) open(); });
@@ -256,18 +244,18 @@
     const D = 2400;
     // screen position of a card (relative to the hero center) for angle a and arm position f
     const pos = (a, f) => {
-      const r = R * (.8 + .3 * f);                      // spiral: radius grows along the arm
+      const r = R;                                      // one ring, every card the same distance out
       const x = Math.cos(a) * r, z = Math.sin(a) * r * .75;
-      const y = Math.sin(a) * H * A + (f - .5) * H * .12; // tilt + helix rise
+      const y = Math.sin(a) * H * A;                    // a level, tilted ring
       const s = D / (D - z);
       return { X: x * s, Y: y * s, z, s };
     };
     const size = () => {
       W = orbit.clientWidth; H = orbit.clientHeight;
-      cw = Math.round(Math.max(small() ? 116 : 150, Math.min(small() ? 150 : 240, Math.min(W * .155, H * .25))));
+      cw = Math.round(Math.max(small() ? 116 : 150, Math.min(small() ? 160 : 290, Math.min(W * .185, H * .31))));
       orbit.style.setProperty('--w', `${cw}px`);
       const ch = cw * 11 / 16;
-      R = small() ? W * .5 : Math.min(W * .4, 640); A = small() ? .3 : .34;
+      R = small() ? W * .5 : Math.min(W * .34, 540); A = small() ? .3 : .34;
       // shrink the spiral until every card stays fully on screen (clear of the header and footer line)
       const maxX = W / 2 - 16, maxTop = H / 2 - 76, maxBot = H / 2 - 64;
       for (let tries = 0; tries < 60; tries++) {
@@ -289,7 +277,7 @@
         box = { l: c.left - o.left - W / 2, r: c.right - o.left - W / 2, t: c.top - o.top - H / 2, b: c.bottom - o.top - H / 2 };
       }
     };
-    window.KPOrbit = { order, cards, N, frontAngle: (k) => Math.PI / 2 - (k / N) * Math.PI * 2 };
+    window.KPOrbit = { order, cards, N, frontAngle: (k) => Math.PI / 2 + (k / N) * Math.PI * 2 };
     size(); addEventListener('resize', size); addEventListener('load', size);
     if (document.fonts) document.fonts.ready.then(size);
     const place = () => {
@@ -299,7 +287,7 @@
       const show = ctl.copy == null ? 1 : ctl.copy, dim = ctl.dim || 0;
       for (let k = 0; k < N; k++) {
         const f = k / (N - 1);
-        const a = T + (k / N) * Math.PI * 2;
+        const a = T - (k / N) * Math.PI * 2;      // 02 sits right of 01, and so on
         const { X, Y, z, s } = pos(a, f);
         const depth = (z / (R * .75 * 1.1) + 1) / 2;   // 0 back → 1 front
         let ov = 0;                                      // share of the card behind the text block
@@ -311,7 +299,7 @@
         }
         const blur = Math.max(ov * 3, dim * 7);          // soften behind the text, and behind an open case
         const c = cards[k].style;
-        c.transform = `translate3d(${X}px,${Y}px,0) scale(${s}) rotate(${Math.cos(a) * -4}deg)`;
+        c.transform = `translate3d(${X}px,${Y}px,0) scale(${s}) rotate(0deg)`;
         c.filter = blur > .2 ? `blur(${blur.toFixed(1)}px) brightness(${(1 - ov * .25).toFixed(2)})` : 'none';
         c.opacity = k === ctl.hide ? '0' : ((.8 + depth * .2) * (1 - ov * .45) * (1 - .8 * dim)).toFixed(2);
         c.zIndex = 1000 + Math.round(z);
