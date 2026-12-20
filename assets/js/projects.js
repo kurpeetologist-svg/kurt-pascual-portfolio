@@ -40,6 +40,8 @@ window.PROJECTS = [
     year: '2026',
     role: 'Webinar strategy, deck and promotion',
     cover: 'assets/work/nad-webinar/slide-01.jpg',
+    coverFit: 'contain',
+    coverBg: '#e8edf6',
     color: '#3d7bff',
     summary: 'A 15-minute LinkedIn Live that turned dense enzyme science (CD38, NAD+ pathways) into a story formulators could follow and act on.',
     metrics: [['15 min', 'live format'], ['3', 'executive speakers'], ['1', 'clear story: boost it, then keep it']],

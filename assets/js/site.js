@@ -132,7 +132,7 @@
   /* ---------- Card renderers ---------- */
   const projectUrl = (p) => `project.html?p=${p.slug}`;
   const projectCard = (p, idx, ctl) => h('article', { class: 'pc', style: `--pc:${p.color}` },
-    h('div', { class: 'media' }, h('img', { src: p.cover, alt: '', loading: idx < 3 ? 'eager' : 'lazy', decoding: 'async' })),
+    h('div', { class: 'media', style: p.coverBg ? `background:${p.coverBg}` : null }, h('img', { src: p.cover, alt: '', loading: idx < 3 ? 'eager' : 'lazy', decoding: 'async', style: p.coverFit ? `object-fit:${p.coverFit}` : null })),
     h('div', { class: 'body' },
       h('div', { class: 'kick', text: `${String(idx + 1).padStart(2, '0')} · ${p.kicker}` }),
       h('h3', { text: p.title }),
@@ -233,7 +233,7 @@
     const N = order.length;
     const cards = order.map((e, k) => {
       const c = h('figure', { class: 'ocard', tabindex: '0', role: 'button', 'aria-label': `Open ${e.p.title}` },
-        h('img', { src: e.img, alt: '', loading: k < 6 ? 'eager' : 'lazy', decoding: 'async' }),
+        h('img', { src: e.img, alt: '', loading: k < 6 ? 'eager' : 'lazy', decoding: 'async', style: e.img === e.p.cover && e.p.coverFit ? `object-fit:${e.p.coverFit};background:${e.p.coverBg}` : null }),
         h('figcaption', {}, e.p.kicker, h('b', { text: e.p.title })));
       const open = () => { track('orbit_click', { project: e.p.slug }); openProjects(e.i); };
       c.addEventListener('click', () => { if (!dragged) open(); });
