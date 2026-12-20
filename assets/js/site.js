@@ -264,7 +264,7 @@
     };
     const size = () => {
       W = orbit.clientWidth; H = orbit.clientHeight;
-      cw = Math.round(Math.max(small() ? 104 : 130, Math.min(small() ? 132 : 200, Math.min(W * .13, H * .2))));
+      cw = Math.round(Math.max(small() ? 116 : 150, Math.min(small() ? 150 : 240, Math.min(W * .155, H * .25))));
       orbit.style.setProperty('--w', `${cw}px`);
       const ch = cw * 11 / 16;
       R = small() ? W * .5 : Math.min(W * .4, 640); A = small() ? .3 : .34;
@@ -305,11 +305,11 @@
           const iy = Math.max(0, Math.min(Y + hh, box.b) - Math.max(Y - hh, box.t));
           ov = (ix * iy) / (4 * hw * hh);
         }
-        const blur = ov * 5;                             // only cards behind the text soften
+        const blur = ov * 3;                             // only cards behind the text soften
         const c = cards[k].style;
         c.transform = `translate3d(${X}px,${Y}px,0) scale(${s}) rotate(${Math.cos(a) * -4}deg)`;
         c.filter = blur > .2 ? `blur(${blur.toFixed(1)}px) brightness(${(1 - ov * .25).toFixed(2)})` : 'none';
-        c.opacity = ((.8 + depth * .2) * (1 - ov * .6)).toFixed(2);
+        c.opacity = ((.8 + depth * .2) * (1 - ov * .45)).toFixed(2);
         c.zIndex = 1000 + Math.round(z);
       }
     };
