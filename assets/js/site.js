@@ -305,11 +305,11 @@
           const iy = Math.max(0, Math.min(Y + hh, box.b) - Math.max(Y - hh, box.t));
           ov = (ix * iy) / (4 * hw * hh);
         }
-        const blur = Math.max(depth < .55 ? (.55 - depth) * 12 : 0, ov * 4);
+        const blur = ov * 5;                             // only cards behind the text soften
         const c = cards[k].style;
         c.transform = `translate3d(${X}px,${Y}px,0) scale(${s}) rotate(${Math.cos(a) * -4}deg)`;
-        c.filter = blur > .2 ? `blur(${blur.toFixed(1)}px) brightness(${Math.min(1, .55 + depth * .8 - ov * .2).toFixed(2)})` : 'none';
-        c.opacity = ((.35 + depth * .65) * (1 - ov * .55)).toFixed(2);
+        c.filter = blur > .2 ? `blur(${blur.toFixed(1)}px) brightness(${(1 - ov * .25).toFixed(2)})` : 'none';
+        c.opacity = ((.8 + depth * .2) * (1 - ov * .6)).toFixed(2);
         c.zIndex = 1000 + Math.round(z);
       }
     };
