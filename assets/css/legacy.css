@@ -1,0 +1,37 @@
+/* Dark v6 skin for the older case pages (nxt-usa, wealthos, beyond-dashboard).
+   Loaded after styles.css and assets/css/site.css. */
+body.portfolio-v4{
+  --paper:#0a0a0d; --surface:#141419; --ink:#111116; --muted:rgba(244,241,234,.62); --line:rgba(255,255,255,.1);
+  --evergreen:#ff6a3d; --evergreen-dark:#e8552a; --evergreen-soft:rgba(255,106,61,.12);
+  --case-soft:rgba(255,255,255,.04);
+  background:#0a0a0d; color:#f4f1ea; font-family:'Inter Tight','Inter',system-ui,sans-serif;
+}
+body.portfolio-v4 :is(h1,h2,h3,h4,h5,strong,b,.section-title,.statement,dt,dd){color:#f4f1ea}
+body.portfolio-v4 :is(.statement,.hero-copy,.insight-callout p,.serif-display,.wealth-hero-quote){font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+body.portfolio-v4 :is(h1,h2,.section-title){font-family:'Inter Tight',system-ui,sans-serif;letter-spacing:-.04em;font-weight:600}
+body.portfolio-v4 .section{background:#0a0a0d}
+body.portfolio-v4 .section-white{background:#101015}
+body.portfolio-v4 .section-dark{background:#121217}
+body.portfolio-v4 .eyebrow{color:rgba(244,241,234,.55);letter-spacing:.18em}
+body.portfolio-v4 :is(p,li,.subhead,.lede,.section-head p){color:rgba(244,241,234,.72)}
+body.portfolio-v4 :is(article,.media-card,.video-card,.role-item,.os-step,.pillar,.playbook-panel,.webinar-copy-card,.challenge-grid > *,.repeatable,.signal-language-grid > *,.funnel-drop,.metric-card){
+  background:#16161c!important;border-color:rgba(255,255,255,.1)!important;color:#f4f1ea!important;box-shadow:none!important}
+body.portfolio-v4 .metric-card{border:1px solid rgba(255,255,255,.1)!important}
+body.portfolio-v4 .metric-card :is(strong,b,span,p){color:#f4f1ea!important}
+body.portfolio-v4 .metric-card strong,body.portfolio-v4 .metric-card b{color:#ff6a3d!important}
+body.portfolio-v4 .button{border-radius:999px;background:#f4f1ea;color:#0a0a0d;border-color:#f4f1ea}
+body.portfolio-v4 .button:hover{background:#ff6a3d;border-color:#ff6a3d}
+body.portfolio-v4 :is(.button.secondary,.button.accent.secondary){background:transparent;color:#f4f1ea;border-color:rgba(255,255,255,.2)}
+body.portfolio-v4 .tab-button{background:transparent;color:rgba(244,241,234,.7);border-color:rgba(255,255,255,.15)}
+body.portfolio-v4 .tab-button.active{background:#f4f1ea;color:#0a0a0d;border-color:#f4f1ea}
+body.portfolio-v4 .case-subnav{background:rgba(10,10,13,.85);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.1)}
+body.portfolio-v4 .case-subnav a{color:rgba(244,241,234,.6)}
+body.portfolio-v4 .case-subnav a.active{color:#f4f1ea}
+body.portfolio-v4 :is(.live-project-visual,.prototype-frame,.browser-bar){background:#16161c;color:#f4f1ea}
+body.portfolio-v4 .next-project,body.portfolio-v4 .site-footer{display:none}
+body.portfolio-v4 .scroll-progress{background:#ff6a3d}
+body.portfolio-v4 .top ~ .site-header{display:none}
+
+/* keep the new header readable on old pages */
+body.portfolio-v4 .top .mark i{background:#f4f1ea;color:#0a0a0d}
+body.portfolio-v4 .top .nav .pill{background:#f4f1ea;color:#0a0a0d;border-color:#f4f1ea}
